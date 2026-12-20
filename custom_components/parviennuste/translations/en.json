@@ -1,0 +1,32 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ensemble forecast",
+        "description": "ECMWF 15-day ensemble forecast (51 members) via Open-Meteo. The location defaults to your home.",
+        "data": {
+          "name": "Name",
+          "latitude": "Latitude",
+          "longitude": "Longitude"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to Open-Meteo.",
+      "no_forecast": "No ensemble forecast for this location."
+    },
+    "abort": {
+      "already_configured": "This location is already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature": {
+        "name": "Temperature"
+      },
+      "precipitation": {
+        "name": "Precipitation 6 h"
+      }
+    }
+  }
+}

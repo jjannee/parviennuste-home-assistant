@@ -1,0 +1,41 @@
+name: Dependabot auto-merge
+
+on: pull_request
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  automerge:
+    if: github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      # Päivityksen tyyppi PR:n otsikosta ("bump X from 5.1 to 5.2").
+      # Pääversion muutos jää hyväksyttäväksi.
+      - id: meta
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if [[ "$TITLE" =~ from\ v?([0-9]+)[^\ ]*\ to\ v?([0-9]+) ]] \
+             && [ "${BASH_REMATCH[1]}" = "${BASH_REMATCH[2]}" ]; then
+            echo "minor=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "minor=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "Otsikko: $TITLE"
+      - if: steps.meta.outputs.minor == 'true'
+        uses: actions/checkout@v7
+      - if: steps.meta.outputs.minor == 'true'
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - if: steps.meta.outputs.minor == 'true'
+        run: pip install -r requirements_test.txt
+      - if: steps.meta.outputs.minor == 'true'
+        run: pytest -q
+      - if: steps.meta.outputs.minor == 'true'
+        run: gh pr merge --squash --delete-branch "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

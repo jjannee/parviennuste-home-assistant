@@ -1,0 +1,32 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Parviennuste",
+        "description": "ECMWF:n 15 vuorokauden parviennuste (51 jäsentä) Open-Meteon kautta. Sijainti on oletuksena kodin sijainti.",
+        "data": {
+          "name": "Nimi",
+          "latitude": "Leveysaste",
+          "longitude": "Pituusaste"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Yhteys Open-Meteoon epäonnistui.",
+      "no_forecast": "Sijainnille ei saatu parviennustetta."
+    },
+    "abort": {
+      "already_configured": "Tämä sijainti on jo lisätty."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature": {
+        "name": "Lämpötila"
+      },
+      "precipitation": {
+        "name": "Sademäärä 6 h"
+      }
+    }
+  }
+}

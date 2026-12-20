@@ -1,0 +1,17 @@
+{
+  "domain": "parviennuste",
+  "name": "Parviennuste",
+  "categories": [
+    "weather_alerts.forecasts"
+  ],
+  "codeowners": [
+    "@jjannee"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/jjannee/parviennuste-home-assistant",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/jjannee/parviennuste-home-assistant/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
