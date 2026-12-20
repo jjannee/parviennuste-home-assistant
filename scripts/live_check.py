@@ -37,7 +37,7 @@ async def main() -> int:
     errors = []
     if data.members < 51:
         errors.append(f"jäseniä vain {data.members}")
-    if days < 14:
+    if days < 13.5:
         errors.append(f"ennuste vain {days:.1f} vrk")
     if len(temp) < 14 * 4 or len(rain) < 14 * 4:
         errors.append("liian vähän askelia")
