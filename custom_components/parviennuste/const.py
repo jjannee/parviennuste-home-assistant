@@ -13,9 +13,12 @@ API_URL: Final = "https://ensemble-api.open-meteo.com/v1/ensemble"
 MODEL: Final = "ecmwf_ifs025"
 MODEL_NAME: Final = "ECMWF IFS 0.25° Ensemble"
 
-# Ennusteen pituus ja yksi edellinen päivä, jotta ensimmäisen jakson
-# sademäärä voidaan laskea.
-FORECAST_DAYS: Final = 15
+# ECMWF:n parvi ulottuu 360 h malliajon alusta. Open-Meteo leikkaa datan
+# kokonaisiin UTC-vuorokausiin, joten 15 päivää katkaisisi ennusteen
+# edellisen vuorokauden loppuun. 16 päivää hakee koko ajon; sen jälkeiset
+# tunnit ovat tyhjiä ja jäävät pois. Lisäksi yksi edellinen päivä, jotta
+# ensimmäisen jakson sademäärä voidaan laskea.
+FORECAST_DAYS: Final = 16
 PAST_DAYS: Final = 1
 
 UPDATE_INTERVAL: Final = timedelta(minutes=60)
